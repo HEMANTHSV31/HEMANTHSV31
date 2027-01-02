@@ -20,38 +20,79 @@ Crafting it, as it should be.
 
 <table>
   <tr>
-    <td width="190" valign="middle"><strong>Languages</strong></td>
+    <td width="170" valign="middle"><strong>Languages</strong></td>
     <td valign="middle">
-      <img src="https://skillicons.dev/icons?i=c,js,ts,java,py,go" alt="Languages" height="36" /><br/>
-      <sub>C · JavaScript · TypeScript · Java · Python · Go</sub>
+      <table>
+        <tr>
+          <td align="center" width="76"><img src="https://skillicons.dev/icons?i=c" width="36" height="36" alt="C" /><br/><sub>C</sub></td>
+          <td align="center" width="76"><img src="https://skillicons.dev/icons?i=js" width="36" height="36" alt="JavaScript" /><br/><sub>JavaScript</sub></td>
+          <td align="center" width="76"><img src="https://skillicons.dev/icons?i=ts" width="36" height="36" alt="TypeScript" /><br/><sub>TypeScript</sub></td>
+          <td align="center" width="76"><img src="https://skillicons.dev/icons?i=java" width="36" height="36" alt="Java" /><br/><sub>Java</sub></td>
+          <td align="center" width="76"><img src="https://skillicons.dev/icons?i=py" width="36" height="36" alt="Python" /><br/><sub>Python</sub></td>
+          <td align="center" width="76"><img src="https://skillicons.dev/icons?i=go" width="36" height="36" alt="Go" /><br/><sub>Go</sub></td>
+        </tr>
+      </table>
     </td>
   </tr>
   <tr>
     <td valign="middle"><strong>Frameworks</strong></td>
     <td valign="middle">
-      <img src="https://skillicons.dev/icons?i=express,nestjs,fastapi,gin,react,nextjs,tailwind" alt="Frameworks" height="36" /><br/>
-      <sub>Express.js · NestJS · FastAPI · Gin · React · Next.js · Tailwind CSS</sub>
+      <table>
+        <tr>
+          <td align="center" width="76"><img src="https://skillicons.dev/icons?i=express" width="36" height="36" alt="Express.js" /><br/><sub>Express.js</sub></td>
+          <td align="center" width="76"><img src="https://skillicons.dev/icons?i=nestjs" width="36" height="36" alt="NestJS" /><br/><sub>NestJS</sub></td>
+          <td align="center" width="76"><img src="https://skillicons.dev/icons?i=fastapi" width="36" height="36" alt="FastAPI" /><br/><sub>FastAPI</sub></td>
+          <td align="center" width="76"><img src="https://cdn.simpleicons.org/gin/00ACD7?viewbox=auto" width="36" height="36" alt="Gin" /><br/><sub>Gin</sub></td>
+          <td align="center" width="76"><img src="https://skillicons.dev/icons?i=react" width="36" height="36" alt="React" /><br/><sub>React</sub></td>
+          <td align="center" width="76"><img src="https://skillicons.dev/icons?i=nextjs" width="36" height="36" alt="Next.js" /><br/><sub>Next.js</sub></td>
+          <td align="center" width="76"><img src="https://skillicons.dev/icons?i=tailwind" width="36" height="36" alt="Tailwind CSS" /><br/><sub>Tailwind</sub></td>
+        </tr>
+      </table>
     </td>
   </tr>
   <tr>
     <td valign="middle"><strong>Databases</strong></td>
     <td valign="middle">
-      <img src="https://skillicons.dev/icons?i=mysql,postgres,mongodb,redis" alt="Databases" height="36" /><br/>
-      <sub>MySQL · PostgreSQL · MongoDB · Redis</sub>
+      <table>
+        <tr>
+          <td align="center" width="76"><img src="https://skillicons.dev/icons?i=mysql" width="36" height="36" alt="MySQL" /><br/><sub>MySQL</sub></td>
+          <td align="center" width="76"><img src="https://skillicons.dev/icons?i=postgres" width="36" height="36" alt="PostgreSQL" /><br/><sub>PostgreSQL</sub></td>
+          <td align="center" width="76"><img src="https://skillicons.dev/icons?i=mongodb" width="36" height="36" alt="MongoDB" /><br/><sub>MongoDB</sub></td>
+          <td align="center" width="76"><img src="https://skillicons.dev/icons?i=redis" width="36" height="36" alt="Redis" /><br/><sub>Redis</sub></td>
+        </tr>
+      </table>
     </td>
   </tr>
   <tr>
     <td valign="middle"><strong>Tools &amp; Technologies</strong></td>
     <td valign="middle">
-      <img src="https://skillicons.dev/icons?i=kafka,nginx,docker,git,github,githubactions,kubernetes,linux,postman" alt="Tools and Technologies" height="36" /><br/>
-      <sub>Kafka · Nginx · Docker · Git · GitHub · GitHub Actions · Kubernetes · Linux · Postman</sub>
+      <table>
+        <tr>
+          <td align="center" width="84"><img src="https://skillicons.dev/icons?i=kafka" width="36" height="36" alt="Kafka" /><br/><sub>Kafka</sub></td>
+          <td align="center" width="84"><img src="https://skillicons.dev/icons?i=nginx" width="36" height="36" alt="Nginx" /><br/><sub>Nginx</sub></td>
+          <td align="center" width="84"><img src="https://skillicons.dev/icons?i=docker" width="36" height="36" alt="Docker" /><br/><sub>Docker</sub></td>
+          <td align="center" width="84"><img src="https://skillicons.dev/icons?i=git" width="36" height="36" alt="Git" /><br/><sub>Git</sub></td>
+          <td align="center" width="84"><img src="https://skillicons.dev/icons?i=github" width="36" height="36" alt="GitHub" /><br/><sub>GitHub</sub></td>
+        </tr>
+        <tr>
+          <td align="center" width="84"><img src="https://skillicons.dev/icons?i=githubactions" width="36" height="36" alt="GitHub Actions" /><br/><sub>Actions</sub></td>
+          <td align="center" width="84"><img src="https://skillicons.dev/icons?i=k8s" width="36" height="36" alt="Kubernetes" /><br/><sub>Kubernetes</sub></td>
+          <td align="center" width="84"><img src="https://skillicons.dev/icons?i=linux" width="36" height="36" alt="Linux" /><br/><sub>Linux</sub></td>
+          <td align="center" width="84"><img src="https://skillicons.dev/icons?i=postman" width="36" height="36" alt="Postman" /><br/><sub>Postman</sub></td>
+          <td></td>
+        </tr>
+      </table>
     </td>
   </tr>
   <tr>
     <td valign="middle"><strong>Cloud</strong></td>
     <td valign="middle">
-      <img src="https://skillicons.dev/icons?i=aws" alt="AWS" height="36" /><br/>
-      <sub>AWS (S3 · EC2 · VPC · Lambda · IAM)</sub>
+      <table>
+        <tr>
+          <td align="center" width="76"><img src="https://skillicons.dev/icons?i=aws" width="36" height="36" alt="AWS" /><br/><sub>AWS</sub></td>
+          <td valign="middle"><sub>S3 · EC2 · VPC · Lambda · IAM</sub></td>
+        </tr>
+      </table>
     </td>
   </tr>
   <tr>
@@ -161,6 +202,10 @@ Crafting it, as it should be.
   <img src="https://komarev.com/ghpvc/?username=HEMANTHSV31&label=Github%20Boots&style=social&color=39d353" alt="Github Boots" />
 </p>
 
+## Daily Tech Meme
+
+<!-- DAILY-MEME:START -->
 <p align="center">
-  <img src="quote.svg" alt="Quote of the Day" width="100%" />
+  <sub>Daily meme from r/ProgrammerHumor updates automatically once per day.</sub>
 </p>
+<!-- DAILY-MEME:END -->

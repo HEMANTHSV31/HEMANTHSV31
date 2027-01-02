@@ -1,4 +1,4 @@
-name: Update Profile SVGs
+name: Update Profile
 
 on:
   schedule:
@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    name: Generate stats & gitartwork SVGs
+    name: Update stats, artwork & daily meme
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Generate gitartwork.svg, stats.svg, and quote.svg
+      - name: Generate gitartwork.svg, stats.svg, and daily tech meme
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: HEMANTHSV31
@@ -25,15 +25,15 @@ jobs:
         run: |
           python scripts/generate_gitartwork.py
           python scripts/generate_stats.py
-          python scripts/generate_quote.py
+          python scripts/generate_meme.py
       - name: Commit and push
         run: |
           git config user.name "HEMANTHSV31"
           git config user.email "hemanthsv.al24@bitsathy.ac.in"
-          git add gitartwork.svg stats.svg quote.svg
+          git add gitartwork.svg stats.svg README.md
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "chore(profile): refresh GitHub stats & contribution artwork"
+            git commit -m "Update profile stats artwork and daily tech meme"
             git push
           fi

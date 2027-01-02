@@ -138,7 +138,7 @@ def fetch_contributions(username: str, token: str) -> Tuple[List[List[Tuple[str,
 
 
 def fallback_calendar() -> Tuple[List[List[Tuple[str, int, int]]], int]:
-    """Return an empty 53x7 calendar when no GITHUB_TOKEN is available."""
+    """Return a decorative 53x7 green-shaded grid when no GITHUB_TOKEN is available."""
     today = date.today()
     start = today - timedelta(days=((today.weekday() + 1) % 7) + (COLS - 1) * 7)
     weeks: List[List[Tuple[str, int, int]]] = []
@@ -146,7 +146,8 @@ def fallback_calendar() -> Tuple[List[List[Tuple[str, int, int]]], int]:
         week = []
         for d in range(ROWS):
             cur = start + timedelta(days=w * 7 + d)
-            week.append((cur.isoformat(), 0, 0))
+            level = (w * 7 + d * 13 + (w * d) % 5) % 4
+            week.append((cur.isoformat(), 0, level))
         weeks.append(week)
     return weeks, 0
 
@@ -227,14 +228,14 @@ def render_svg(
       --bg-card: #ffffff;
       --border: #d0d7de;
       --text: #57606a;
-      --c0: #ebedf0;
-      --c1: #9be9a8;
-      --c2: #40c463;
-      --c3: #30a14e;
-      --c4: #216e39;
-      --px-a: #30a14e;
-      --px-b: #216e39;
-      --px-c: #40c463;
+      --c0: #d8f8de;
+      --c1: #c2f2cb;
+      --c2: #a7e9b4;
+      --c3: #8ce09c;
+      --c4: #72d486;
+      --px-a: #1a7f37;
+      --px-b: #116329;
+      --px-c: #216e39;
       --stroke: rgba(27, 31, 35, 0.06);
     }}
     @media (prefers-color-scheme: dark) {{
@@ -242,20 +243,20 @@ def render_svg(
         --bg-card: #0d1117;
         --border: #30363d;
         --text: #8b949e;
-        --c0: #161b22;
-        --c1: #0e4429;
-        --c2: #006d32;
-        --c3: #26a641;
-        --c4: #39d353;
-        --px-a: #26a641;
-        --px-b: #39d353;
-        --px-c: #006d32;
-        --stroke: rgba(255, 255, 255, 0.05);
+        --c0: #062115;
+        --c1: #0a2e1d;
+        --c2: #0e4429;
+        --c3: #135834;
+        --c4: #1a6f42;
+        --px-a: #56d364;
+        --px-b: #7ee787;
+        --px-c: #39d353;
+        --stroke: rgba(255, 255, 255, 0.04);
       }}
     }}
     .card {{ fill: var(--bg-card); stroke: var(--border); stroke-width: 1; }}
     .label {{ font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--text); }}
-    .bg {{ stroke: var(--stroke); stroke-width: 1; opacity: 0.48; }}
+    .bg {{ stroke: var(--stroke); stroke-width: 1; }}
     .l0 {{ fill: var(--c0); }}
     .l1 {{ fill: var(--c1); }}
     .l2 {{ fill: var(--c2); }}
@@ -268,7 +269,7 @@ def render_svg(
       animation: wave 3.2s ease-in-out infinite;
     }}
     @keyframes wave {{
-      0%, 100% {{ fill: var(--px-c); opacity: 0.88; }}
+      0%, 100% {{ fill: var(--px-c); opacity: 0.96; }}
       50% {{ fill: var(--px-b); opacity: 1; }}
     }}
   </style>
