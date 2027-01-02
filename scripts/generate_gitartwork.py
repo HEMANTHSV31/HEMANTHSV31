@@ -82,6 +82,17 @@ FONT_5: Dict[str, List[str]] = {
     "-": ["000", "000", "111", "000", "000"],
 }
 
+# Wide 5-row-tall glyphs tuned so "HEMANTH" fills columns 3..51 (0-indexed 2..50)
+# across a 53-column contribution grid with 2-column letter spacing.
+FONT_WIDE: Dict[str, List[str]] = {
+    "H": ["10001", "10001", "11111", "10001", "10001"],
+    "E": ["11111", "10000", "11110", "10000", "11111"],
+    "M": ["1000001", "1100011", "1010101", "1001001", "1000001"],
+    "A": ["01110", "10001", "11111", "10001", "10001"],
+    "N": ["10001", "11001", "10101", "10011", "10001"],
+    "T": ["11111", "00100", "00100", "00100", "00100"],
+}
+
 GRAPHQL_QUERY = """
 query($login: String!) {
   user(login: $login) {
@@ -153,14 +164,33 @@ def fallback_calendar() -> Tuple[List[List[Tuple[str, int, int]]], int]:
 
 
 def build_text_mask(text: str, cols: int = COLS, rows: int = ROWS) -> Dict[Tuple[int, int], int]:
-    """Return a dict mapping (col, row) -> glyph index for pixels spelling text."""
-    glyphs = [FONT_5[ch] for ch in text if ch in FONT_5]
-    if not glyphs:
-        return {}
+    """Return a dict mapping (col, row) -> glyph index for pixels spelling text.
 
-    glyph_widths = [len(g[0]) for g in glyphs]
-    total_width = sum(glyph_widths) + (len(glyphs) - 1)
-    start_col = max(0, (cols - total_width) // 2)
+    When all characters exist in FONT_WIDE and fit within cols - 4 (leaving a
+    2-column margin on both left and right, i.e. 3rd column to 3rd-from-last),
+    use FONT_WIDE with 2-column spacing. Otherwise fall back to FONT_5.
+    """
+    margin = 2
+    gap = 1
+    if text and all(ch in FONT_WIDE for ch in text):
+        wide_glyphs = [FONT_WIDE[ch] for ch in text]
+        wide_w = sum(len(g[0]) for g in wide_glyphs) + (len(wide_glyphs) - 1) * 2
+        if wide_w <= cols - margin * 2:
+            glyphs = wide_glyphs
+            gap = 2
+            total_width = wide_w
+            start_col = (cols - total_width) // 2
+        else:
+            glyphs = [FONT_5[ch] for ch in text if ch in FONT_5]
+            total_width = sum(len(g[0]) for g in glyphs) + (len(glyphs) - 1)
+            start_col = max(0, (cols - total_width) // 2)
+    else:
+        glyphs = [FONT_5[ch] for ch in text if ch in FONT_5]
+        if not glyphs:
+            return {}
+        total_width = sum(len(g[0]) for g in glyphs) + (len(glyphs) - 1)
+        start_col = max(0, (cols - total_width) // 2)
+
     start_row = max(0, (rows - 5) // 2)
 
     mask: Dict[Tuple[int, int], int] = {}
@@ -174,7 +204,7 @@ def build_text_mask(text: str, cols: int = COLS, rows: int = ROWS) -> Dict[Tuple
                     row = start_row + r
                     if 0 <= col < cols and 0 <= row < rows:
                         mask[(col, row)] = idx
-        cursor += gw + 1
+        cursor += gw + gap
     return mask
 
 

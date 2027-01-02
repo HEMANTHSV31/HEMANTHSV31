@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Update the Daily Tech Meme section in README.md using meme-api.com.
+"""Update the Daily Tech Meme section in README.md.
 
-Fetches SFW, non-spoiler memes from r/ProgrammerHumor, picks the highest-upvoted
-direct image candidate, and updates only the block between:
+Tries multiple SFW programming/tech meme sources in order (meme-api.com across
+tech subreddits, then direct Reddit JSON), picks the highest-upvoted direct
+image candidate, and updates only the block between:
     <!-- DAILY-MEME:START -->
     <!-- DAILY-MEME:END -->
-If the API is unreachable, README.md is left untouched.
+If all sources are unreachable, README.md is left untouched and a GitHub
+Actions warning annotation is printed so failures are visible.
 """
 
 from __future__ import annotations
@@ -23,11 +25,22 @@ from typing import Dict, List, Optional
 README_PATH = Path("README.md")
 START_MARKER = "<!-- DAILY-MEME:START -->"
 END_MARKER = "<!-- DAILY-MEME:END -->"
-API_URL = "https://meme-api.com/gimme/ProgrammerHumor/10"
+
+MEME_API_SOURCES = [
+    ("meme-api/ProgrammerHumor", "https://meme-api.com/gimme/ProgrammerHumor/10"),
+    ("meme-api/programmingmemes", "https://meme-api.com/gimme/programmingmemes/10"),
+    ("meme-api/linuxmemes", "https://meme-api.com/gimme/linuxmemes/10"),
+]
+REDDIT_FALLBACK_URL = "https://www.reddit.com/r/ProgrammerHumor/hot.json?limit=25"
 
 ALLOWED_IMAGE_HOSTS = {"i.redd.it", "i.imgur.com"}
 ALLOWED_POST_HOSTS = {"redd.it", "reddit.com", "www.reddit.com"}
 ALLOWED_EXTS = (".png", ".jpg", ".jpeg", ".webp", ".gif")
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (compatible; HEMANTHSV31-ProfileBot/1.0)",
+    "Accept": "application/json",
+}
 
 
 def is_valid_image_url(raw_url: str) -> bool:
@@ -46,15 +59,7 @@ def is_valid_post_url(raw_url: str) -> bool:
     return parsed.scheme == "https" and host in ALLOWED_POST_HOSTS
 
 
-def fetch_best_meme(timeout: int = 12) -> Optional[Dict[str, object]]:
-    req = urllib.request.Request(
-        API_URL,
-        headers={"User-Agent": "HEMANTHSV31-profile-daily-meme"},
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        payload = json.loads(resp.read().decode("utf-8"))
-
-    raw_memes: List[Dict[str, object]] = payload.get("memes") or ([payload] if payload.get("url") else [])
+def pick_best_candidate(raw_memes: List[Dict[str, object]]) -> Optional[Dict[str, object]]:
     candidates = [
         m
         for m in raw_memes
@@ -68,6 +73,54 @@ def fetch_best_meme(timeout: int = 12) -> Optional[Dict[str, object]]:
         return None
     candidates.sort(key=lambda m: int(m.get("ups") or 0), reverse=True)
     return candidates[0]
+
+
+def fetch_json(url: str, timeout: int = 12) -> Dict[str, object]:
+    req = urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def fetch_best_meme() -> Optional[Dict[str, object]]:
+    for label, url in MEME_API_SOURCES:
+        try:
+            payload = fetch_json(url)
+            raw_memes = payload.get("memes") or ([payload] if payload.get("url") else [])
+            best = pick_best_candidate(raw_memes)
+            if best:
+                print(f"Selected meme from {label}: {best['title']}")
+                return best
+            print(f"Info: no valid SFW image candidate from {label}.")
+        except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
+            print(f"Info: {label} failed ({exc}).", file=sys.stderr)
+
+    # Direct Reddit JSON fallback
+    try:
+        payload = fetch_json(REDDIT_FALLBACK_URL)
+        children = payload.get("data", {}).get("children", [])
+        normalized: List[Dict[str, object]] = []
+        for child in children:
+            d = child.get("data", {})
+            permalink = d.get("permalink", "")
+            normalized.append(
+                {
+                    "title": d.get("title"),
+                    "url": d.get("url_overridden_by_dest") or d.get("url"),
+                    "postLink": f"https://www.reddit.com{permalink}" if permalink else "",
+                    "subreddit": d.get("subreddit", "ProgrammerHumor"),
+                    "nsfw": bool(d.get("over_18")),
+                    "spoiler": bool(d.get("spoiler")),
+                    "ups": int(d.get("ups") or 0),
+                }
+            )
+        best = pick_best_candidate(normalized)
+        if best:
+            print(f"Selected meme from reddit/ProgrammerHumor: {best['title']}")
+            return best
+    except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
+        print(f"Info: reddit fallback failed ({exc}).", file=sys.stderr)
+
+    return None
 
 
 def format_block(meme: Dict[str, object]) -> str:
@@ -102,7 +155,7 @@ def update_readme(readme_path: Path, new_block: str) -> bool:
         flags=re.DOTALL,
     )
     if not pattern.search(content):
-        print(f"Markers not found in {readme_path}; skipping update.", file=sys.stderr)
+        print(f"::warning::Markers not found in {readme_path}; skipping update.", file=sys.stderr)
         return False
 
     updated = pattern.sub(lambda _: new_block, content, count=1)
@@ -115,14 +168,9 @@ def update_readme(readme_path: Path, new_block: str) -> bool:
 
 
 def main() -> int:
-    try:
-        meme = fetch_best_meme()
-    except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
-        print(f"Warning: could not fetch daily meme ({exc}); leaving README.md unchanged.", file=sys.stderr)
-        return 0
-
+    meme = fetch_best_meme()
     if not meme:
-        print("No valid SFW meme found; leaving README.md unchanged.", file=sys.stderr)
+        print("::warning::Could not fetch a daily tech meme from any source; leaving README.md unchanged.", file=sys.stderr)
         return 0
 
     block = format_block(meme)
