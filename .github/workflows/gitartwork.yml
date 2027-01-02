@@ -1,26 +1,39 @@
-on: 
-  push:
-  pull_request:
+name: Update Profile SVGs
+
+on:
   schedule:
-    - cron: "0 */4 * * *"
-  workflow_dispatch:  
+    # Run once per day at 00:00 UTC
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
 jobs:
   build:
-    name: Make gitartwork SVG
+    name: Generate stats & gitartwork SVGs
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v3
-      - uses: jasineri/gitartwork@v1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-           user_name: HEMANTHSV31
-           text: HEMANTH
+          python-version: "3.11"
+      - name: Generate gitartwork.svg, stats.svg, and quote.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: HEMANTHSV31
+          ARTWORK_TEXT: HEMANTH
+        run: |
+          python scripts/generate_gitartwork.py
+          python scripts/generate_stats.py
+          python scripts/generate_quote.py
       - name: Commit and push
         run: |
           git config user.name "HEMANTHSV31"
           git config user.email "hemanthsv.al24@bitsathy.ac.in"
-          sed -i -e 's/<a href="https:\/\/github.com\/jasineri\/gitartwork">.*<\/a>//g' gitartwork.svg
-          git add gitartwork.svg
-          git commit -m "Update gitartwork SVG" || echo "No changes to commit"
-          git push
+          git add gitartwork.svg stats.svg quote.svg
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore(profile): refresh GitHub stats & contribution artwork"
+            git push
+          fi

@@ -1,57 +1,166 @@
 # Hi, I'm Hemanth S V 👋
-<a href="#"><img src="img/icon_docker_sys.png" alt="Backend Open Source" align="right" width="210"></a>
-📍 **India** | 😶🌫️ **Software Engineer** | ⚙️ **Architecting Systems** | 🚀 **Scaling Backend Systems** | 
+<a href="#"><img src="img/icon_docker_sys.png" alt="Backend Open Source" align="right" width="140"></a>
 
-![C](https://img.shields.io/badge/-C-00599C?style=flat-square&logo=c&logoColor=white)
-![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![Java](https://img.shields.io/badge/-Java-F05012?style=flat-square&logo=openjdk&logoColor=white)
-![JavaScript](https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![React](https://img.shields.io/badge/-React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Node.js](https://img.shields.io/badge/-Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/-PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![MySQL](https://img.shields.io/badge/-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/-MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
-![Docker](https://img.shields.io/badge/-Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Linux](https://img.shields.io/badge/-Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![Git](https://img.shields.io/badge/-Git-F05032?style=flat-square&logo=git&logoColor=white)
+📍 **Bangalore, India** | 😶‍🌫️ **Software Engineer** | ⚙️ **Architecting Systems** | 🧠 **AI Infra**
+
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/HEMANTHSV31)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/hemanth-s-v-2610b0329/)
+[![Portfolio](https://img.shields.io/badge/-Portfolio-FF5722?style=flat-square&logo=dev.to&logoColor=white)](https://portfolio.hemanthsv.site/)
+[![Email](https://img.shields.io/badge/-Gmail-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:hemanthsv.al24@bitsathy.ac.in)
+
+<br clear="right"/>
 
 ![Header](img/header_.png)
 
 Crafting it, as it should be.
 
-## Current Projects
+---
 
-- **Business Management & Automation Platform** - Contributed to a web-based Business Management & Automation platform digitizing customer/purchase indents, supplier & vendor management, inventory & stock, role-based access, and dashboards.
-- **StreamForge – Enterprise Video Processing, Delivery & Analytics Engine** (Jun 2026 – Aug 2026)
-  - Built an event-driven backend using Kafka worker nodes for hybrid-cloud storage. Implemented the TUS protocol for resumable uploads, an FFmpeg-based HLS transcoding pipeline, and real-time WebSocket progress updates.
+## Tech Stack
 
-## What I'm Doing
+<table>
+  <tr>
+    <td width="190" valign="middle"><strong>Languages</strong></td>
+    <td valign="middle">
+      <img src="https://skillicons.dev/icons?i=c,js,ts,java,py,go" alt="Languages" height="36" /><br/>
+      <sub>C · JavaScript · TypeScript · Java · Python · Go</sub>
+    </td>
+  </tr>
+  <tr>
+    <td valign="middle"><strong>Frameworks</strong></td>
+    <td valign="middle">
+      <img src="https://skillicons.dev/icons?i=express,nestjs,fastapi,gin,react,nextjs,tailwind" alt="Frameworks" height="36" /><br/>
+      <sub>Express.js · NestJS · FastAPI · Gin · React · Next.js · Tailwind CSS</sub>
+    </td>
+  </tr>
+  <tr>
+    <td valign="middle"><strong>Databases</strong></td>
+    <td valign="middle">
+      <img src="https://skillicons.dev/icons?i=mysql,postgres,mongodb,redis" alt="Databases" height="36" /><br/>
+      <sub>MySQL · PostgreSQL · MongoDB · Redis</sub>
+    </td>
+  </tr>
+  <tr>
+    <td valign="middle"><strong>Tools &amp; Technologies</strong></td>
+    <td valign="middle">
+      <img src="https://skillicons.dev/icons?i=kafka,nginx,docker,git,github,githubactions,kubernetes,linux,postman" alt="Tools and Technologies" height="36" /><br/>
+      <sub>Kafka · Nginx · Docker · Git · GitHub · GitHub Actions · Kubernetes · Linux · Postman</sub>
+    </td>
+  </tr>
+  <tr>
+    <td valign="middle"><strong>Cloud</strong></td>
+    <td valign="middle">
+      <img src="https://skillicons.dev/icons?i=aws" alt="AWS" height="36" /><br/>
+      <sub>AWS (S3 · EC2 · VPC · Lambda · IAM)</sub>
+    </td>
+  </tr>
+  <tr>
+    <td valign="middle"><strong>Architecture</strong></td>
+    <td valign="middle">
+      <img src="https://img.shields.io/badge/System%20Design-24292F?style=for-the-badge&logo=diagramsdotnet&logoColor=39d353" alt="System Design" height="28" />
+    </td>
+  </tr>
+</table>
 
-- **Backend Architecture & System Design** - Designing and building highly scalable, resilient backend systems and microservices.
-- **Database Optimization** - Working with complex relational queries, caching layers, and high-throughput data pipelines.
-- **API Development** - Crafting secure, RESTful, and real-time WebSocket APIs.
+---
 
-## Connect
+## Work Highlights
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/hemanth-s-v-2610b0329/)
-[![Portfolio](https://img.shields.io/badge/-Portfolio-FF5722?style=flat-square&logo=dev.to&logoColor=white)](https://portfolio.hemanthsv.site/)
-[![Email](https://img.shields.io/badge/-Gmail-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:hemanthsv.al24@bitsathy.ac.in)
+<table>
+  <thead>
+    <tr>
+      <th align="left">Project</th>
+      <th align="left">Description</th>
+      <th align="center">Category</th>
+      <th align="center">Links</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td valign="middle">🏭 <strong>Sri Buvaneswari<br/>Plastics (SBP)</strong></td>
+      <td valign="middle">Industrial enterprise web portal and operational management platform for Sri Buvaneswari Plastics</td>
+      <td align="center" valign="middle"><code>Enterprise</code></td>
+      <td align="center" valign="middle">
+        <a href="https://sbp.tylo.co.in/auth/login">🔗<br/>Live</a>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle">🎓 <strong>Project Based<br/>Learning (PBL)</strong></td>
+      <td valign="middle">Student tracking and progress monitoring platform designed for Project-Based Learning evaluation</td>
+      <td align="center" valign="middle"><code>EdTech</code></td>
+      <td align="center" valign="middle">
+        <a href="https://pcdp.bitsathy.ac.in/stf/pbl/login">🔗<br/>Live</a>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle">🛍️ <strong>Humming Tone</strong></td>
+      <td valign="middle">Modern e-commerce web platform featuring dynamic catalog browsing, cart management, and online payment integration</td>
+      <td align="center" valign="middle"><code>E-Commerce</code></td>
+      <td align="center" valign="middle">
+        <a href="https://www.hummingtone.com/usertab/home">🔗<br/>Live</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
-![](https://komarev.com/ghpvc/?username=HEMANTHSV31&label=Github%20Boots&style=social&color=39d353)
+### Featured Engineering Project
 
-## Contributions
+> **StreamForge – Enterprise Video Processing, Delivery & Analytics Engine** *(Jun 2026 – Aug 2026)*  
+> Event-driven backend using Kafka worker nodes for hybrid-cloud storage, TUS protocol for resumable uploads, an FFmpeg-based HLS transcoding pipeline, and real-time WebSocket progress updates.
 
+---
 
+## Focus Areas
 
-![gitartwork](gitartwork.svg)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>🏗️ Backend Architecture &amp; System Design</strong><br/>
+      Designing scalable, resilient backend systems, event-driven workers, and microservices.
+    </td>
+    <td width="50%" valign="top">
+      <strong>🧠 AI Infrastructure</strong><br/>
+      Building inference pipelines, distributed compute workflows, and reliable tooling for AI systems.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>🗄️ Database Optimization</strong><br/>
+      Tuning relational queries, indexing strategies, and caching layers for low-latency performance.
+    </td>
+    <td width="50%" valign="top">
+      <strong>🔌 API Development</strong><br/>
+      Crafting secure RESTful services and low-latency real-time WebSocket APIs.
+    </td>
+  </tr>
+</table>
 
+---
 
+## Activity & Contributions
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HEMANTHSV31/HEMANTHSV31/output-snake/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HEMANTHSV31/HEMANTHSV31/output-snake/github-snake.svg" />
-  <img alt="github snake animation" src="https://raw.githubusercontent.com/HEMANTHSV31/HEMANTHSV31/output-snake/github-snake.svg" />
-</picture>
+<p align="center">
+  <img src="stats.svg" alt="Hemanth's GitHub Stats" width="100%" />
+</p>
 
+<p align="center">
+  <img src="gitartwork.svg" alt="gitartwork" width="100%" />
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HEMANTHSV31/HEMANTHSV31/output-snake/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HEMANTHSV31/HEMANTHSV31/output-snake/github-snake.svg" />
+    <img alt="github snake animation" src="https://raw.githubusercontent.com/HEMANTHSV31/HEMANTHSV31/output-snake/github-snake.svg" width="100%" />
+  </picture>
+</p>
+
+---
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=HEMANTHSV31&label=Github%20Boots&style=social&color=39d353" alt="Github Boots" />
+</p>
+
+<p align="center">
+  <img src="quote.svg" alt="Quote of the Day" width="100%" />
+</p>
